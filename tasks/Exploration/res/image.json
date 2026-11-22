@@ -259,5 +259,41 @@
     "method": "Template matching",
     "threshold": 0.85,
     "description": "探索大地图玩法tab标题锚点(御魂)"
+  },
+  {
+    "itemName": "e_latest_chapter_bubble",
+    "imageName": "res_e_latest_chapter_bubble.png",
+    "roiFront": "940,280,80,80",
+    "roiBack": "700,180,500,420",
+    "method": "Template matching",
+    "threshold": 0.7,
+    "description": "庭院最新章节入口(金色对话气泡/光柱)"
+  },
+  {
+    "itemName": "e_latest_chapter_glow",
+    "imageName": "res_e_latest_chapter_glow.png",
+    "roiFront": "950,300,80,100",
+    "roiBack": "700,180,500,420",
+    "method": "Template matching",
+    "threshold": 0.65,
+    "description": "庭院最新章节入口光效"
+  },
+  {
+    "itemName": "e_story_dot",
+    "imageName": "res_e_story_dot.png",
+    "roiFront": "40,310,100,100",
+    "roiBack": "0,120,1280,520",
+    "method": "Template matching",
+    "threshold": 0.65,
+    "description": "剧情地图「…」金色光圈（全图搜索）"
+  },
+  {
+    "itemName": "e_story_interact",
+    "imageName": "res_e_story_interact.png",
+    "roiFront": "870,270,80,90",
+    "roiBack": "0,100,1280,520",
+    "method": "Template matching",
+    "threshold": 0.7,
+    "description": "剧情地图交互光球（全图搜索）"
   }
 ]

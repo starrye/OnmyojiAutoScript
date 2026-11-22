@@ -10,6 +10,7 @@ from tasks.Component.config_scheduler import Scheduler
 
 
 class ExplorationLevel(str, Enum):
+    LATEST = '最新章节'
     EXPLORATION_1 = '第一章'
     EXPLORATION_2 = '第二章'
     EXPLORATION_3 = '第三章'

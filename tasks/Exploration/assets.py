@@ -72,6 +72,16 @@ class ExplorationAssets:
 	C_CLICK_MAIN_TITLE = RuleClick(roi_front=(1070,174,77,28), roi_back=(1070,174,77,28), name="click_main_title")
 	# 点击探索大地图玩法tab标题 
 	C_CLICK_PALY_TITLE = RuleClick(roi_front=(1178,172,77,28), roi_back=(1178,172,77,28), name="click_paly_title")
+	# 最新章节对话推进（多点轮换，避免同一按钮连点超限） 
+	C_E_LATEST_CHAPTER_CHAT = RuleClick(roi_front=(560,480,160,80), roi_back=(560,480,160,80), name="e_latest_chapter_chat")
+	C_E_LATEST_CHAPTER_CHAT_2 = RuleClick(roi_front=(640,520,120,60), roi_back=(640,520,120,60), name="e_latest_chapter_chat_2")
+	C_E_LATEST_CHAPTER_CHAT_3 = RuleClick(roi_front=(420,500,140,70), roi_back=(420,500,140,70), name="e_latest_chapter_chat_3")
+	C_E_LATEST_CHAPTER_CHAT_4 = RuleClick(roi_front=(780,480,140,80), roi_back=(780,480,140,80), name="e_latest_chapter_chat_4")
+	# 剧情地图交互点（优先左侧「…」光圈，再轮换其他点） 
+	C_E_LATEST_CHAPTER_LEFT = RuleClick(roi_front=(40,310,100,100), roi_back=(40,310,100,100), name="e_latest_chapter_left")
+	C_E_LATEST_CHAPTER_MAP = RuleClick(roi_front=(870,270,80,90), roi_back=(870,270,80,90), name="e_latest_chapter_map")
+	C_E_LATEST_CHAPTER_MAP_2 = RuleClick(roi_front=(560,240,120,160), roi_back=(560,240,120,160), name="e_latest_chapter_map_2")
+	C_E_LATEST_CHAPTER_MAP_3 = RuleClick(roi_front=(720,260,100,140), roi_back=(720,260,100,140), name="e_latest_chapter_map_3")
 
 
 	# Image Rule Assets
@@ -133,6 +143,16 @@ class ExplorationAssets:
 	I_CHECK_MAIN_TITLE = RuleImage(roi_front=(1150,457,32,32), roi_back=(1069,222,113,336), threshold=0.85, method="Template matching", file="./tasks/Exploration/res/res_check_main_title.png")
 	# 探索大地图玩法tab标题锚点(御魂) 
 	I_CHECK_PLAY_TITLE = RuleImage(roi_front=(1073,214,40,32), roi_back=(1065,210,190,316), threshold=0.85, method="Template matching", file="./tasks/Exploration/res/res_check_play_title.png")
+	# 庭院最新章节入口(金色对话气泡/光柱) 
+	I_E_LATEST_CHAPTER_BUBBLE = RuleImage(roi_front=(940,280,80,80), roi_back=(700,180,500,420), threshold=0.7, method="Template matching", file="./tasks/Exploration/res/res_e_latest_chapter_bubble.png")
+	# 庭院最新章节入口光效 
+	I_E_LATEST_CHAPTER_GLOW = RuleImage(roi_front=(950,300,80,100), roi_back=(700,180,500,420), threshold=0.65, method="Template matching", file="./tasks/Exploration/res/res_e_latest_chapter_glow.png")
+	# 剧情跳过 
+	I_E_LATEST_CHAPTER_SKIP = RuleImage(roi_front=(1170,36,56,28), roi_back=(1144,0,109,99), threshold=0.8, method="Template matching", file="./tasks/Restart/courtyard_affairs/courtyard_affairs_skip.png")
+	# 剧情地图「…」金色光圈（优先左侧，全图搜索） 
+	I_E_STORY_DOT = RuleImage(roi_front=(40,310,100,100), roi_back=(0,120,1280,520), threshold=0.65, method="Template matching", file="./tasks/Exploration/res/res_e_story_dot.png")
+	# 剧情地图交互光球（全图搜索） 
+	I_E_STORY_INTERACT = RuleImage(roi_front=(870,270,80,90), roi_back=(0,100,1280,520), threshold=0.7, method="Template matching", file="./tasks/Exploration/res/res_e_story_interact.png")
 
 
 	# Long Click Rule Assets

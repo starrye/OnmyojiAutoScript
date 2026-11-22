@@ -13,7 +13,7 @@ from tasks.Component.GeneralRoom.general_room import GeneralRoom
 from tasks.Component.GeneralInvite.general_invite import GeneralInvite
 from tasks.Component.ReplaceShikigami.replace_shikigami import ReplaceShikigami
 from tasks.Exploration.assets import ExplorationAssets
-from tasks.Exploration.config import ChooseRarity, AutoRotate, AttackNumber, UpType
+from tasks.Exploration.config import ChooseRarity, AutoRotate, AttackNumber, UpType, ExplorationLevel
 from tasks.Component.GeneralBattle.general_battle import GeneralBattle
 from tasks.GameUi.game_ui import GameUi
 from tasks.GameUi.page import page_shikigami_records, page_main
@@ -116,6 +116,161 @@ class BaseExploration(GameUi, GeneralBattle, GeneralRoom, GeneralInvite, Replace
         # 探索页面（大地图始终处于主线/玩法 tab 之一，裸 page_exploration 永远被 prio 60 的 tab 页遮蔽、
         # 无法作为当前页抵达，故直接进入主线 tab）
         self.goto_page(pages.page_mainline)
+
+    def is_latest_chapter_mode(self) -> bool:
+        level = self._config.exploration_config.exploration_level
+        return level == ExplorationLevel.LATEST or level == '最新章节'
+
+    def pre_process_latest(self):
+        """最新章节：只做换御魂/加成，停在庭院，不进探索主线列表。"""
+        explorationConfig = self._config
+        if explorationConfig.switch_soul_config.enable:
+            self.goto_page(page_shikigami_records)
+            self.run_switch_soul(explorationConfig.switch_soul_config.switch_group_team)
+
+        if explorationConfig.switch_soul_config.enable_switch_by_name:
+            self.goto_page(page_shikigami_records)
+            self.run_switch_soul_by_name(explorationConfig.switch_soul_config.group_name,
+                                         explorationConfig.switch_soul_config.team_name)
+
+        con = self.config.exploration.exploration_config
+        self.goto_page(page_main)
+        if con.buff_gold_50_click or con.buff_gold_100_click or con.buff_exp_50_click or con.buff_exp_100_click:
+            self.open_buff()
+            if con.buff_gold_50_click:
+                self.gold_50()
+            if con.buff_gold_100_click:
+                self.gold_100()
+            if con.buff_exp_50_click:
+                self.exp_50()
+            if con.buff_exp_100_click:
+                self.exp_100()
+            self.close_buff()
+
+    def _appear_latest_chapter_entry(self) -> bool:
+        return self.appear(self.I_E_LATEST_CHAPTER_BUBBLE) or self.appear(self.I_E_LATEST_CHAPTER_GLOW)
+
+    def _click_latest_chapter_entry(self) -> bool:
+        if self.appear_then_click(self.I_E_LATEST_CHAPTER_BUBBLE, interval=1.2):
+            logger.info('Click latest chapter bubble')
+            return True
+        if self.appear_then_click(self.I_E_LATEST_CHAPTER_GLOW, interval=1.2):
+            logger.info('Click latest chapter glow')
+            return True
+        return False
+
+    def _advance_latest_chapter_story(self, step: int) -> bool:
+        """
+        推进剧情：跳过 / 地图光球 / 气泡 / 多点轮换。
+        必须轮换按钮名并及时清空 click_record，否则会 GameTooManyClickError。
+        """
+        if self.appear_then_click(self.I_E_LATEST_CHAPTER_SKIP, interval=0.8):
+            self.device.click_record_clear()
+            return True
+        # 剧情地图左侧「…」金色光圈（用户截图目标）
+        if self.appear_then_click(self.I_E_STORY_DOT, interval=1.0):
+            logger.info('Click story ellipsis dot')
+            self.device.click_record_clear()
+            return True
+        # 剧情地图光球
+        if self.appear_then_click(self.I_E_STORY_INTERACT, interval=1.0):
+            logger.info('Click story interact orb')
+            self.device.click_record_clear()
+            return True
+        # 庭院入口气泡/光效在剧情里也可能残留
+        if self._click_latest_chapter_entry():
+            self.device.click_record_clear()
+            return True
+
+        targets = (
+            self.C_E_LATEST_CHAPTER_LEFT,
+            self.C_E_LATEST_CHAPTER_MAP,
+            self.C_E_LATEST_CHAPTER_MAP_2,
+            self.C_E_LATEST_CHAPTER_CHAT,
+            self.C_E_LATEST_CHAPTER_MAP_3,
+            self.C_E_LATEST_CHAPTER_CHAT_2,
+            self.C_E_LATEST_CHAPTER_CHAT_3,
+            self.C_E_LATEST_CHAPTER_CHAT_4,
+        )
+        # 每 5 次清空（同按钮阈值 10；两按钮各 6 也会炸）
+        if step > 0 and step % 5 == 0:
+            self.device.click_record_clear()
+        target = targets[step % len(targets)]
+        clicked = self.click(target, interval=0.7)
+        if clicked:
+            # 单按钮累计接近阈值时提前清
+            if list(self.device.click_record).count(str(target.name)) >= 7:
+                self.device.click_record_clear()
+        return clicked
+
+    def run_latest_chapter(self):
+        """庭院金色对话入口 → 跳过/推进对话 → 战斗。"""
+        logger.hr('exploration latest chapter')
+        self.goto_page(page_main)
+
+        start = datetime.now()
+        battle_cnt = 0
+        idle_on_main = 0
+        story_step = 0
+        max_no_entry = 8
+
+        while 1:
+            self.screenshot()
+
+            if datetime.now() - start >= self.limit_time:
+                logger.info('Latest chapter reached limit time')
+                break
+
+            if self.is_in_battle() or self.is_in_prepare():
+                idle_on_main = 0
+                story_step = 0
+                self.device.click_record_clear()
+                self.check_take_over_battle(is_screenshot=False, config=self._config.general_battle_config)
+                battle_cnt += 1
+                logger.info(f'Latest chapter battle finished, cnt={battle_cnt}')
+                continue
+
+            if self.ui_reward_appear_click():
+                idle_on_main = 0
+                story_step = 0
+                continue
+            if self.appear_then_click(self.I_UI_CONFIRM, interval=1):
+                idle_on_main = 0
+                story_step = 0
+                continue
+            if self.appear_then_click(self.I_UI_CONFIRM_SAMLL, interval=1):
+                idle_on_main = 0
+                story_step = 0
+                continue
+            if self.appear_then_click(self.I_UI_CANCEL, interval=1.2):
+                # 关掉误点出来的弹窗
+                continue
+
+            if self.appear(self.I_CHECK_MAIN):
+                if self._click_latest_chapter_entry():
+                    idle_on_main = 0
+                    story_step = 0
+                    time.sleep(0.8)
+                    continue
+                if battle_cnt > 0 and not self._appear_latest_chapter_entry():
+                    idle_on_main += 1
+                    if idle_on_main >= 3:
+                        logger.info('Latest chapter done, back to main without entry')
+                        break
+                else:
+                    idle_on_main += 1
+                    if battle_cnt == 0 and idle_on_main >= max_no_entry:
+                        logger.warning('No latest chapter entry on courtyard')
+                        break
+                continue
+
+            # 非庭院：剧情对话 / 章节地图
+            idle_on_main = 0
+            if self._advance_latest_chapter_story(story_step):
+                story_step += 1
+            continue
+
+        logger.info(f'Latest chapter end, battles={battle_cnt}')
 
     def post_process(self):
         self.wait_until_stable(self.I_UI_BACK_RED)

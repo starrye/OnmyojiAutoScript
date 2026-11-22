@@ -519,6 +519,12 @@ class SoloExploration(BaseExploration):
 class ScriptTask(SoloExploration):
     def run(self):
         logger.hr('exploration')
+        if self.is_latest_chapter_mode():
+            self.pre_process_latest()
+            self.run_latest_chapter()
+            self.post_process()
+            return
+
         random_click_cnt = 0
         while 1:
             self.screenshot()

@@ -64,5 +64,53 @@
     "roiFront": "1178,172,77,28",
     "roiBack": "1178,172,77,28",
     "description": "点击探索大地图玩法tab标题"
+  },
+  {
+    "itemName": "e_latest_chapter_chat",
+    "roiFront": "560,480,160,80",
+    "roiBack": "560,480,160,80",
+    "description": "最新章节对话推进（屏幕中下部空白）"
+  },
+  {
+    "itemName": "e_latest_chapter_chat_2",
+    "roiFront": "640,520,120,60",
+    "roiBack": "640,520,120,60",
+    "description": "对话推进点2"
+  },
+  {
+    "itemName": "e_latest_chapter_chat_3",
+    "roiFront": "420,500,140,70",
+    "roiBack": "420,500,140,70",
+    "description": "对话推进点3"
+  },
+  {
+    "itemName": "e_latest_chapter_chat_4",
+    "roiFront": "780,480,140,80",
+    "roiBack": "780,480,140,80",
+    "description": "对话推进点4"
+  },
+  {
+    "itemName": "e_latest_chapter_left",
+    "roiFront": "40,310,100,100",
+    "roiBack": "40,310,100,100",
+    "description": "剧情地图左侧「…」光圈"
+  },
+  {
+    "itemName": "e_latest_chapter_map",
+    "roiFront": "870,270,80,90",
+    "roiBack": "870,270,80,90",
+    "description": "剧情地图光球附近"
+  },
+  {
+    "itemName": "e_latest_chapter_map_2",
+    "roiFront": "560,240,120,160",
+    "roiBack": "560,240,120,160",
+    "description": "剧情地图角色点2"
+  },
+  {
+    "itemName": "e_latest_chapter_map_3",
+    "roiFront": "720,260,100,140",
+    "roiBack": "720,260,100,140",
+    "description": "剧情地图角色点3"
   }
 ]
