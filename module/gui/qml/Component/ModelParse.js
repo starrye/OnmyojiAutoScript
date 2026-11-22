@@ -79,8 +79,16 @@ function parseArgument(definitions, group){
         //如果有allOf表示这个配置字段是一个枚举的, 一般枚举的就是string
         if("allOf" in argName){
             const ref = argName.allOf[0]["$ref"]
-            arg["title"] = parseRef(ref)
+            arg["enumName"] = parseRef(ref)
             arg["type"] = "enum"
+        }
+        // pydantic 也可能直接给字段 $ref 到枚举定义
+        if("$ref" in argName){
+            const refName = parseRef(argName["$ref"])
+            if(refName in definitions && ("enum" in definitions[refName])){
+                arg["enumName"] = refName
+                arg["type"] = "enum"
+            }
         }
 
         if("description" in argName){
@@ -100,7 +108,8 @@ function parseArgument(definitions, group){
         }
 
         if(arg["type"] === "enum"){
-            arg["options"] = definitions[arg.title]["enum"]
+            const enumKey = arg["enumName"] || arg["title"]
+            arg["options"] = definitions[enumKey]["enum"]
         }
 
         result.push(arg)
