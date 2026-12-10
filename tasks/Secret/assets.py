@@ -18,8 +18,8 @@ class SecretAssets:
 	# Image Rule Assets
 	# 进入 
 	I_SE_ENTER = RuleImage(roi_front=(1145,593,100,100), roi_back=(1145,593,100,100), threshold=0.8, method="Template matching", file="./tasks/Secret/se/se_se_enter.png")
-	# 秘闻挑战 
-	I_SE_FIRE = RuleImage(roi_front=(1108,551,100,100), roi_back=(1100,541,120,120), threshold=0.7, method="Template matching", file="./tasks/Secret/se/se_se_fire.png")
+	# 秘闻挑战（菱形按钮约在 1050,560；旧 ROI 从 1100 起会漏检）
+	I_SE_FIRE = RuleImage(roi_front=(1051,557,100,100), roi_back=(1030,520,200,180), threshold=0.7, method="Template matching", file="./tasks/Secret/se/se_se_fire.png")
 	# 排行 
 	I_SE_PLACEMENT = RuleImage(roi_front=(1013,570,50,48), roi_back=(996,555,79,81), threshold=0.8, method="Template matching", file="./tasks/Secret/se/se_se_placement.png")
 	# 勾玉 
@@ -51,6 +51,10 @@ class SecretAssets:
 	O_SE_GOLD = RuleOcr(roi=(363,226,48,21), area=(363,226,48,21), mode="Digit", method="Default", keyword="", name="se_gold")
 	# 总耗时 
 	O_SE_TOTAL_TIME = RuleOcr(roi=(289,650,149,38), area=(289,650,149,38), mode="Single", method="Default", keyword="", name="se_total_time")
+	# 详情页左侧层数列表 
+	O_SE_LIST = RuleOcr(roi=(140,130,380,530), area=(140,130,380,530), mode="Full", method="Default", keyword="", name="se_list")
+	# 秘闻副本列表卡片标题区域 
+	O_SE_CARDS = RuleOcr(roi=(130,130,740,540), area=(130,130,740,540), mode="Full", method="Default", keyword="", name="se_cards")
 
 
 	# Swipe Rule Assets
