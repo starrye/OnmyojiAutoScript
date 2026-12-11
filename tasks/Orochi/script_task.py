@@ -469,6 +469,7 @@ class ScriptTask(GeneralBattle, GeneralInvite, GeneralBuff, GeneralRoom, GameUi,
                 # 魂
                 logger.info('Win battle')
                 appear_greed_ghost = self.appear(self.I_GREED_GHOST)
+                reward_timer = Timer(5).start()
                 while 1:
                     self.screenshot()
                     # 处理御魂溢出
@@ -479,6 +480,10 @@ class ScriptTask(GeneralBattle, GeneralInvite, GeneralBuff, GeneralRoom, GameUi,
                     if self.appear_then_click(self.I_REWARD, action=action_click, interval=1.5):
                         continue
                     if not self.appear(self.I_REWARD):
+                        break
+                    # New reward pages may only show a tap-to-continue prompt.
+                    if reward_timer.reached():
+                        self.click(self.C_END_ACTIVITY_REWARD)
                         break
                 return True
 

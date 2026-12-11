@@ -226,6 +226,7 @@ class GeneralBattle(BattleWait, GeneralBuff):
                 logger.info("There is no reward, Exit battle")
                 return win
         logger.info("Get reward")
+        reward_timer = Timer(5).start()
         while 1:
             self.screenshot()
 
@@ -247,6 +248,10 @@ class GeneralBattle(BattleWait, GeneralBuff):
                 continue
             if self._hook_special_reward():
                 continue
+            # New reward pages may only show a tap-to-continue prompt.
+            if reward_timer.reached():
+                self.click(self.C_END_ACTIVITY_REWARD)
+                break
             if (not self.appear(self.I_REWARD) and
                 not self.appear(self.I_REWARD_GOLD)  # and
                 # not self.appear(self.I_REWARD_STATISTICS) and
